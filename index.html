@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Архів Міфів — Поклик Ктулху</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <button class="ib" id="btn-left" title="Ліва панель (бази даних)"><span class="ic" data-ic="panelL"></span></button>
+    <div class="brand">
+      <span class="brand-mark"><span class="ic" data-ic="eye" data-size="15"></span></span>
+      <div><b>Архів Міфів</b><small>Поклик Ктулху</small></div>
+    </div>
+    <div id="searchbox">
+      <span class="ic" data-ic="search" data-size="15"></span>
+      <input id="q" type="search" placeholder="Пошук по всій базі…" autocomplete="off" spellcheck="false">
+      <kbd>Ctrl F</kbd>
+      <div id="results" hidden></div>
+    </div>
+    <button class="btn primary" id="btn-create" title="Створити сутність (Ctrl+N)"><span class="ic" data-ic="plus" data-size="15"></span><span class="tx">Створити</span></button>
+    <button class="ib" id="btn-undo" title="Скасувати (Ctrl+Z)"><span class="ic" data-ic="undo"></span></button>
+    <button class="ib" id="btn-redo" title="Повернути (Ctrl+Shift+Z)"><span class="ic" data-ic="redo"></span></button>
+    <div class="spacer"></div>
+    <div class="toggle" id="mode-toggle" role="group" aria-label="Режим перегляду">
+      <i></i>
+      <button data-mode="keeper" title="Вартовий бачить усе"><span class="ic" data-ic="eye" data-size="14"></span><span class="tx">Вартовий</span></button>
+      <button data-mode="player" title="Гравець бачить лише відкрите"><span class="ic" data-ic="users" data-size="14"></span><span class="tx">Гравець</span></button>
+    </div>
+    <div class="toggle icons" id="theme-toggle" role="group" aria-label="Тема">
+      <i></i>
+      <button data-theme="dark" title="Темна тема"><span class="ic" data-ic="moon" data-size="14"></span></button>
+      <button data-theme="light" title="Світла тема"><span class="ic" data-ic="sun" data-size="14"></span></button>
+    </div>
+    <button class="ib" id="btn-settings" title="Налаштування"><span class="ic" data-ic="settings"></span></button>
+    <div id="savestat"><i></i><span>Збережено</span></div>
+    <button class="ib" id="btn-right" title="Права панель (редактор)"><span class="ic" data-ic="panelR"></span></button>
+  </header>
+  <div id="main">
+    <aside id="left" class="side">
+      <div class="tabs" id="ltabs"></div>
+      <div id="lbody" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>
+    </aside>
+    <section id="stage">
+      <canvas id="board" tabindex="0" aria-label="Нескінченна дошка"></canvas>
+      <div id="empty-board" hidden></div>
+      <div id="banner" class="banner" hidden></div>
+      <div id="minimap"><canvas id="mm"></canvas></div>
+      <div id="tip" hidden></div>
+      <div id="bottom">
+        <button class="ib" id="btn-zout" title="Зменшити"><span class="ic" data-ic="minus"></span></button>
+        <button id="zoomval" title="Скинути масштаб до 100%">100%</button>
+        <button class="ib" id="btn-zin" title="Збільшити"><span class="ic" data-ic="plus"></span></button>
+        <span class="vs"></span>
+        <button class="ib" id="btn-fit" title="Показати все (Shift+1)"><span class="ic" data-ic="fit"></span></button>
+        <button class="ib" id="btn-center" title="Центрувати на вибраному (Shift+2)"><span class="ic" data-ic="target"></span></button>
+        <span class="vs"></span>
+        <button class="ib" id="btn-hl" title="Підсвічування мережі зв'язків"><span class="ic" data-ic="network"></span></button>
+        <button class="ib" id="btn-grid" title="Сітка"><span class="ic" data-ic="grid"></span></button>
+        <button class="ib" id="btn-snap" title="Прилипання до сітки"><span class="ic" data-ic="magnet"></span></button>
+        <button class="ib" id="btn-mini" title="Мінікарта"><span class="ic" data-ic="map"></span></button>
+      </div>
+    </section>
+    <aside id="right" class="side"><div class="side-body" id="right-body"></div></aside>
+  </div>
+</div>
+<div id="layer"></div>
+<div class="toasts" id="toasts"></div>
+
+  <script src="p1_core.js"></script>
+  <script src="p2_board.js"></script>
+  <script src="p3_ui.js"></script>
+  <script src="p4_editor.js"></script>
+  <script src="p5_main.js"></script>
+</body>
+</html>
